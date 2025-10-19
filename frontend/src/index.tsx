@@ -6,6 +6,10 @@ import reportWebVitals from "./reportWebVitals";
 import "./i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+import { Provider } from "react-redux";
+import "./i18n";
+import store from "./store";
+
 const queryClient = new QueryClient();
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement,
@@ -13,9 +17,11 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </Provider>
   </React.StrictMode>,
 );
 
