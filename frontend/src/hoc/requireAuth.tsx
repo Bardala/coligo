@@ -9,7 +9,7 @@ export const requireAuth = (Component: FC) => {
     return isLoggedIn ? (
       <Component {...props} />
     ) : (
-      <Navigate to={ROUTES.HOME} />
+      <Navigate to={ROUTES.HOME} replace />
     );
   };
 };

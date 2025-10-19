@@ -1,9 +1,83 @@
 {
   "home": {
-    "welcome": "Welcome to our application"
+    "welcome": "Welcome to Coligo",
+    "welcomeBack": "Welcome back!",
+    "description": "Your all-in-one educational platform for managing courses, exams, and announcements.",
+    "alreadyLoggedIn": "You are already logged in. Ready to continue your learning journey?",
+    "login": "Login to Dashboard",
+    "goToDashboard": "Go to Dashboard",
+    "noCredentials": "No username or password required - click to login instantly"
   },
   "settings": {
     "title": "Settings",
     "language": "Language"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "schedule": "Schedule",
+    "courses": "Courses",
+    "gradebook": "Gradebook",
+    "performance": "Performance",
+    "announcements": "Announcements"
+  },
+  "header": {
+    "searchbar": {
+      "placeholder": "Search..."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "examsTime": {
+      "title": "EXAMS TIME",
+      "subtitle": "Here we are. Are you ready to fight? Don't worry, we prepared some tips to be ready for your exams.",
+      "quote": "\"Nothing happens until something moves\" - Albert Einstein",
+      "button": "View exams tips"
+    },
+    "announcements": {
+      "title": "Announcements",
+      "subtitle": "No hidden exams! Keep checking updates :)",
+      "items": {
+        "ahmed": {
+          "name": "Mr. Ahmed Mostafa",
+          "subject": "Math 101",
+          "message": "Hi my heroes! I just want you ready to our exams and focus on remaining assessments to gain more grades, good luck my warriors! 😎"
+        },
+        "salma": {
+          "name": "Mrs. Salma Ahmed",
+          "subject": "Physics 02",
+          "message": "Hello my students, I want to announce that the next quiz will be within 3 days and will cover the whole unit 2: Add and subtract number, Study hard. Good luck :)"
+        },
+        "management": {
+          "name": "School management",
+          "subject": "Management",
+          "message": "Gooooooooooood morning, Warriors! That get-ready-for-the-day call is heard each morning by 850 students at Goodwyn Junior High School in Tagamoa, Egypt. I just want you ready to our exams and focus on remaining assessments to gain more grades, good luck my warriors! 😁"
+        },
+        "events": {
+          "name": "Events Manager",
+          "subject": "Events",
+          "message": "Hellooooo, Can't wait our upcoming trip on the next weekend, The trip will be to Dreampark and Pyramids. :D To book your seat please contact your class teacher."
+        }
+      }
+    },
+    "whatsDue": {
+      "title": "What's due",
+      "viewAll": "All",
+      "items": {
+        "quiz": {
+          "title": "Unit 2 quiz",
+          "course": "Physics 02",
+          "topic": "Unit 2. Motion and forces",
+          "dueDate": "20 Dec 2017 - 09:00 PM",
+          "button": "Start Quiz"
+        },
+        "assignment": {
+          "title": "12-12 Assignment",
+          "course": "Arabic R12",
+          "topic": "الوحدة الثانية – النحو",
+          "dueDate": "30 Dec 2017 - 09:00 PM",
+          "button": "Solve Assignment"
+        }
+      }
+    }
   }
 }

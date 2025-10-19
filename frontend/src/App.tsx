@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { requireAuth } from "./hoc/requireAuth";
 import { ROUTES } from "./routes/paths";
-import { Settings } from "./pages/Settings";
 import Dashboard from "./pages/Dashboard";
 import Quizzes from "./pages/Quizzes";
 import Announcements from "./pages/Announcements";
@@ -18,11 +17,12 @@ function App() {
         <Route path={ROUTES.HOME} element={<Home />} />
         <Route path={ROUTES.DASHBOARD} element={<ProtectedDashboard />} />
         <Route path={ROUTES.QUIZZES} element={<ProtectedQuizzes />} />
-        <Route path={ROUTES.SETTINGS} element={<Settings />} />
         <Route
           path={ROUTES.ANNOUNCEMENTS}
           element={<ProtectedAnnouncements />}
         />
+
+        <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>
   );
