@@ -1,25 +1,30 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { requireAuth } from "./hoc/requireAuth";
+import { ROUTES } from "./routes/paths";
+import { Settings } from "./pages/Settings";
+import Dashboard from "./pages/Dashboard";
+import Quizzes from "./pages/Quizzes";
+import Announcements from "./pages/Announcements";
+import Home from "./pages/Home";
+
+const ProtectedDashboard = requireAuth(Dashboard);
+const ProtectedQuizzes = requireAuth(Quizzes);
+const ProtectedAnnouncements = requireAuth(Announcements);
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path={ROUTES.HOME} element={<Home />} />
+        <Route path={ROUTES.DASHBOARD} element={<ProtectedDashboard />} />
+        <Route path={ROUTES.QUIZZES} element={<ProtectedQuizzes />} />
+        <Route path={ROUTES.SETTINGS} element={<Settings />} />
+        <Route
+          path={ROUTES.ANNOUNCEMENTS}
+          element={<ProtectedAnnouncements />}
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

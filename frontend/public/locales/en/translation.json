@@ -1,0 +1,9 @@
+{
+  "home": {
+    "welcome": "Welcome to our application"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language"
+  }
+}

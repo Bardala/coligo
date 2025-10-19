@@ -1,0 +1,438 @@
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index 5e85156..80d6f89 100644
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -21,6 +21,7 @@
+         "axios": "^1.12.2",
+         "i18next": "^25.6.0",
+         "i18next-browser-languagedetector": "^8.2.0",
++        "i18next-http-backend": "^3.0.2",
+         "react": "^19.2.0",
+         "react-dom": "^19.2.0",
+         "react-i18next": "^16.1.0",
+@@ -6500,6 +6501,15 @@
+         "node": ">=10"
+       }
+     },
++    "node_modules/cross-fetch": {
++      "version": "4.0.0",
++      "resolved": "https://registry.npmjs.org/cross-fetch/-/cross-fetch-4.0.0.tgz",
++      "integrity": "sha512-e4a5N8lVvuLgAWgnCrLr2PP0YyDOTHa9H/Rj54dirp61qXnNq46m82bRhNqIA5VccJtWBvPTFRV3TtvHUKPB1g==",
++      "license": "MIT",
++      "dependencies": {
++        "node-fetch": "^2.6.12"
++      }
++    },
+     "node_modules/cross-spawn": {
+       "version": "7.0.6",
+       "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+@@ -9700,6 +9710,15 @@
+         "@babel/runtime": "^7.23.2"
+       }
+     },
++    "node_modules/i18next-http-backend": {
++      "version": "3.0.2",
++      "resolved": "https://registry.npmjs.org/i18next-http-backend/-/i18next-http-backend-3.0.2.tgz",
++      "integrity": "sha512-PdlvPnvIp4E1sYi46Ik4tBYh/v/NbYfFFgTjkwFl0is8A18s7/bx9aXqsrOax9WUbeNS6mD2oix7Z0yGGf6m5g==",
++      "license": "MIT",
++      "dependencies": {
++        "cross-fetch": "4.0.0"
++      }
++    },
+     "node_modules/iconv-lite": {
+       "version": "0.6.3",
+       "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz",
+@@ -12166,6 +12185,48 @@
+         "tslib": "^2.0.3"
+       }
+     },
++    "node_modules/node-fetch": {
++      "version": "2.7.0",
++      "resolved": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz",
++      "integrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==",
++      "license": "MIT",
++      "dependencies": {
++        "whatwg-url": "^5.0.0"
++      },
++      "engines": {
++        "node": "4.x || >=6.0.0"
++      },
++      "peerDependencies": {
++        "encoding": "^0.1.0"
++      },
++      "peerDependenciesMeta": {
++        "encoding": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/node-fetch/node_modules/tr46": {
++      "version": "0.0.3",
++      "resolved": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
++      "integrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
++      "license": "MIT"
++    },
++    "node_modules/node-fetch/node_modules/webidl-conversions": {
++      "version": "3.0.1",
++      "resolved": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
++      "integrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==",
++      "license": "BSD-2-Clause"
++    },
++    "node_modules/node-fetch/node_modules/whatwg-url": {
++      "version": "5.0.0",
++      "resolved": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
++      "integrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==",
++      "license": "MIT",
++      "dependencies": {
++        "tr46": "~0.0.3",
++        "webidl-conversions": "^3.0.0"
++      }
++    },
+     "node_modules/node-forge": {
+       "version": "1.3.1",
+       "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.3.1.tgz",
+diff --git a/frontend/package.json b/frontend/package.json
+index ea66253..de99e44 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -16,6 +16,7 @@
+     "axios": "^1.12.2",
+     "i18next": "^25.6.0",
+     "i18next-browser-languagedetector": "^8.2.0",
++    "i18next-http-backend": "^3.0.2",
+     "react": "^19.2.0",
+     "react-dom": "^19.2.0",
+     "react-i18next": "^16.1.0",
+diff --git a/frontend/public/locales/ar/translation.json b/frontend/public/locales/ar/translation.json
+new file mode 100644
+index 0000000..0b61078
+--- /dev/null
++++ b/frontend/public/locales/ar/translation.json
+@@ -0,0 +1,9 @@
++{
++  "home": {
++    "welcome": "مرحبًا بك في تطبيقنا"
++  },
++  "settings": {
++    "title": "الإعدادات",
++    "language": "اللغة"
++  }
++}
+diff --git a/frontend/public/locales/en/translation.json b/frontend/public/locales/en/translation.json
+new file mode 100644
+index 0000000..7a4c9e9
+--- /dev/null
++++ b/frontend/public/locales/en/translation.json
+@@ -0,0 +1,9 @@
++{
++  "home": {
++    "welcome": "Welcome to our application"
++  },
++  "settings": {
++    "title": "Settings",
++    "language": "Language"
++  }
++}
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index a53698a..36a4965 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,25 +1,30 @@
+-import React from 'react';
+-import logo from './logo.svg';
+-import './App.css';
++import { BrowserRouter, Routes, Route } from "react-router-dom";
++import { requireAuth } from "./hoc/requireAuth";
++import { ROUTES } from "./routes/paths";
++import { Settings } from "./pages/Settings";
++import Dashboard from "./pages/Dashboard";
++import Quizzes from "./pages/Quizzes";
++import Announcements from "./pages/Announcements";
++import Home from "./pages/Home";
++
++const ProtectedDashboard = requireAuth(Dashboard);
++const ProtectedQuizzes = requireAuth(Quizzes);
++const ProtectedAnnouncements = requireAuth(Announcements);
+ 
+ function App() {
+   return (
+-    <div className="App">
+-      <header className="App-header">
+-        <img src={logo} className="App-logo" alt="logo" />
+-        <p>
+-          Edit <code>src/App.tsx</code> and save to reload.
+-        </p>
+-        <a
+-          className="App-link"
+-          href="https://reactjs.org"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-        >
+-          Learn React
+-        </a>
+-      </header>
+-    </div>
++    <BrowserRouter>
++      <Routes>
++        <Route path={ROUTES.HOME} element={<Home />} />
++        <Route path={ROUTES.DASHBOARD} element={<ProtectedDashboard />} />
++        <Route path={ROUTES.QUIZZES} element={<ProtectedQuizzes />} />
++        <Route path={ROUTES.SETTINGS} element={<Settings />} />
++        <Route
++          path={ROUTES.ANNOUNCEMENTS}
++          element={<ProtectedAnnouncements />}
++        />
++      </Routes>
++    </BrowserRouter>
+   );
+ }
+ 
+diff --git a/frontend/src/components/LanguageSwitcher.tsx b/frontend/src/components/LanguageSwitcher.tsx
+new file mode 100644
+index 0000000..4903d4f
+--- /dev/null
++++ b/frontend/src/components/LanguageSwitcher.tsx
+@@ -0,0 +1,17 @@
++import { useTranslation } from "react-i18next";
++
++export const LanguageSwitcher = () => {
++  const { i18n } = useTranslation();
++
++  const changeLang = (lng: "en" | "ar") => {
++    i18n.changeLanguage(lng);
++    document.documentElement.dir = lng === "ar" ? "rtl" : "ltr";
++  };
++
++  return (
++    <div>
++      <button onClick={() => changeLang("en")}>English</button>
++      <button onClick={() => changeLang("ar")}>العربية</button>
++    </div>
++  );
++};
+diff --git a/frontend/src/hoc/requireAuth.tsx b/frontend/src/hoc/requireAuth.tsx
+new file mode 100644
+index 0000000..de13d95
+--- /dev/null
++++ b/frontend/src/hoc/requireAuth.tsx
+@@ -0,0 +1,10 @@
++import { FC } from "react";
++import { useSelector } from "react-redux";
++import { Navigate } from "react-router-dom";
++
++export const requireAuth = (Component: FC) => {
++  return (props: any) => {
++    const isLoggedIn = useSelector((state: any) => state.auth.isLoggedIn);
++    return isLoggedIn ? <Component {...props} /> : <Navigate to="/" />;
++  };
++};
+diff --git a/frontend/src/i18n/index.ts b/frontend/src/i18n/index.ts
+new file mode 100644
+index 0000000..c6a3032
+--- /dev/null
++++ b/frontend/src/i18n/index.ts
+@@ -0,0 +1,20 @@
++import i18n from "i18next";
++import LanguageDetector from "i18next-browser-languagedetector";
++import Backend from "i18next-http-backend";
++import { initReactI18next } from "react-i18next";
++
++i18n
++  .use(Backend) // load translation files
++  .use(LanguageDetector) // detect browser language
++  .use(initReactI18next) // connect with react
++  .init({
++    fallbackLng: "en", // default language
++    interpolation: {
++      escapeValue: false, // react already escapes
++    },
++    backend: {
++      loadPath: "/locales/{{lng}}/translation.json",
++    },
++  });
++
++export default i18n;
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index ec2585e..3e3b6a1 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -10,4 +10,4 @@ body {
+ code {
+   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+     monospace;
+-}
++}
+\ No newline at end of file
+diff --git a/frontend/src/index.tsx b/frontend/src/index.tsx
+index 032464f..de8a076 100644
+--- a/frontend/src/index.tsx
++++ b/frontend/src/index.tsx
+@@ -1,16 +1,22 @@
+-import React from 'react';
+-import ReactDOM from 'react-dom/client';
+-import './index.css';
+-import App from './App';
+-import reportWebVitals from './reportWebVitals';
++import React from "react";
++import ReactDOM from "react-dom/client";
++import "./index.css";
++import App from "./App";
++import reportWebVitals from "./reportWebVitals";
++import "./i18n";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+ 
++const queryClient = new QueryClient();
+ const root = ReactDOM.createRoot(
+-  document.getElementById('root') as HTMLElement
++  document.getElementById("root") as HTMLElement,
+ );
++
+ root.render(
+   <React.StrictMode>
+-    <App />
+-  </React.StrictMode>
++    <QueryClientProvider client={queryClient}>
++      <App />
++    </QueryClientProvider>
++  </React.StrictMode>,
+ );
+ 
+ // If you want to start measuring performance in your app, pass a function
+diff --git a/frontend/src/pages/Announcements.tsx b/frontend/src/pages/Announcements.tsx
+new file mode 100644
+index 0000000..3bcfb8b
+--- /dev/null
++++ b/frontend/src/pages/Announcements.tsx
+@@ -0,0 +1,5 @@
++const Announcements = () => {
++  return <div className="announcements-container"></div>;
++};
++
++export default Announcements;
+diff --git a/frontend/src/pages/Dashboard.tsx b/frontend/src/pages/Dashboard.tsx
+new file mode 100644
+index 0000000..826becb
+--- /dev/null
++++ b/frontend/src/pages/Dashboard.tsx
+@@ -0,0 +1,5 @@
++const Dashboard = () => {
++  return <div className="dashboard-container"></div>;
++};
++
++export default Dashboard;
+diff --git a/frontend/src/pages/Home.tsx b/frontend/src/pages/Home.tsx
+new file mode 100644
+index 0000000..bb2af1f
+--- /dev/null
++++ b/frontend/src/pages/Home.tsx
+@@ -0,0 +1,20 @@
++import { useTranslation } from "react-i18next";
++import { LanguageSwitcher } from "../components/LanguageSwitcher";
++
++const Home = () => {
++  const { t } = useTranslation();
++
++  return (
++    <div className="home-container">
++      <h1>{t("home.welcome")}</h1>
++      <div className="settings-card">
++        <div className="settings-item">
++          <span className="settings-label">🌐 {t("settings.language")}</span>
++          <LanguageSwitcher />
++        </div>
++      </div>
++    </div>
++  );
++};
++
++export default Home;
+diff --git a/frontend/src/pages/Quizzes.tsx b/frontend/src/pages/Quizzes.tsx
+new file mode 100644
+index 0000000..02d1e74
+--- /dev/null
++++ b/frontend/src/pages/Quizzes.tsx
+@@ -0,0 +1,5 @@
++const Quizzes = () => {
++  return <div className="quizzes-container"></div>;
++};
++
++export default Quizzes;
+diff --git a/frontend/src/pages/Settings.tsx b/frontend/src/pages/Settings.tsx
+new file mode 100644
+index 0000000..1256f70
+--- /dev/null
++++ b/frontend/src/pages/Settings.tsx
+@@ -0,0 +1,20 @@
++// Settings.tsx
++import { useTranslation } from "react-i18next";
++import { LanguageSwitcher } from "../components/LanguageSwitcher";
++
++export const Settings = () => {
++  const { t } = useTranslation();
++
++  return (
++    <div className="settings-container">
++      <h2 className="settings-title">⚙️ {t("settings.title")}</h2>
++
++      <div className="settings-card">
++        <div className="settings-item">
++          <span className="settings-label">🌐 {t("settings.language")}</span>
++          <LanguageSwitcher />
++        </div>
++      </div>
++    </div>
++  );
++};
+diff --git a/frontend/src/routes/paths.ts b/frontend/src/routes/paths.ts
+new file mode 100644
+index 0000000..86db845
+--- /dev/null
++++ b/frontend/src/routes/paths.ts
+@@ -0,0 +1,7 @@
++export const ROUTES = {
++  HOME: "/",
++  DASHBOARD: "/dashboard",
++  QUIZZES: "/dashboard/quizzes",
++  ANNOUNCEMENTS: "/dashboard/announcements",
++  SETTINGS: "/settings",
++} as const;
+diff --git a/frontend/src/store/authSlice.ts b/frontend/src/store/authSlice.ts
+new file mode 100644
+index 0000000..1676209
+--- /dev/null
++++ b/frontend/src/store/authSlice.ts
+@@ -0,0 +1,17 @@
++import { createSlice } from "@reduxjs/toolkit";
++
++const authSlice = createSlice({
++  name: "auth",
++  initialState: { isLoggedIn: false },
++  reducers: {
++    login: (state) => {
++      state.isLoggedIn = true;
++    },
++    logout: (state) => {
++      state.isLoggedIn = false;
++    },
++  },
++});
++
++export const { login, logout } = authSlice.actions;
++export default authSlice.reducer;
+diff --git a/frontend/src/theme.ts b/frontend/src/theme.ts
+new file mode 100644
+index 0000000..a2b914f
+--- /dev/null
++++ b/frontend/src/theme.ts
+@@ -0,0 +1,11 @@
++import { createTheme } from "@mui/material/styles";
++
++export const theme = createTheme({
++  palette: {
++    primary: { main: "#1976d2" },
++    secondary: { main: "#9c27b0" },
++  },
++  typography: {
++    fontFamily: "Poppins, sans-serif",
++  },
++});
