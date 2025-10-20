@@ -1,5 +1,6 @@
 import React from "react";
 import { Typography, Box } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 interface UserGreetingProps {
   username?: string;
@@ -8,6 +9,8 @@ interface UserGreetingProps {
 export const UserGreeting: React.FC<UserGreetingProps> = ({
   username = "Talia",
 }) => {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ display: "flex", alignItems: "center" }}>
       <Typography
@@ -21,7 +24,7 @@ export const UserGreeting: React.FC<UserGreetingProps> = ({
           fontFamily: "'Inter', 'Roboto', 'Open Sans', sans-serif",
         }}
       >
-        Welcome {username},
+        {t("header.userGreeting.greeting")} {username},
       </Typography>
     </Box>
   );

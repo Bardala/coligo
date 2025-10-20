@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Coligo",
+  "name": "Coligo - Learning Management System",
+  "description": "Modern LMS platform for students and educators to manage courses, announcements, quizzes, and assignments",
   "icons": [
     {
       "src": "favicon.ico",

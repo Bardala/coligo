@@ -32,6 +32,9 @@
   "header": {
     "searchbar": {
       "placeholder": "Search..."
+    },
+    "userGreeting": {
+      "greeting": "Welcome"
     }
   },
   "dashboard": {

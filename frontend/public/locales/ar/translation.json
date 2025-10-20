@@ -32,6 +32,9 @@
   "header": {
     "searchbar": {
       "placeholder": "ابحث..."
+    },
+    "userGreeting": {
+      "greeting": "مرحبًا"
     }
   },
 
