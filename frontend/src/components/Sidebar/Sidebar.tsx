@@ -61,7 +61,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   const drawerContent = (
-    <Box sx={{ width: 280 }}>
+    <Box
+      sx={{
+        width: 280,
+        height: "100%",
+        background: "linear-gradient(180deg, #00BFA6 0%, #b6fff5ff 100%)",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Logo onClick={isMobile ? onMobileClose : undefined} />
       <SidebarMenu
         items={menuItems}
@@ -76,7 +84,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       "& .MuiDrawer-paper": {
         boxSizing: "border-box",
         width: 280,
-        borderRight: `1px solid ${theme.palette.divider}`,
+        border: "none",
+        overflow: "hidden",
+        position: "fixed", // Make it fixed for static behavior
+        height: "100vh",
       },
     },
   };
@@ -91,6 +102,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         sx={{
           display: { xs: "block", md: "none" },
           ...commonDrawerProps.sx,
+          "& .MuiDrawer-paper": {
+            ...commonDrawerProps.sx["& .MuiDrawer-paper"],
+            position: "fixed",
+          },
         }}
       >
         {drawerContent}
@@ -106,8 +121,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ...commonDrawerProps.sx,
         "& .MuiDrawer-paper": {
           ...commonDrawerProps.sx["& .MuiDrawer-paper"],
-          position: "relative",
-          height: "100vh",
+          position: "fixed",
+          left: 0,
+          top: 0,
         },
       }}
       open

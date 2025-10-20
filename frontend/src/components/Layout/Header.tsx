@@ -7,7 +7,7 @@ import {
   useMediaQuery,
   Box,
 } from "@mui/material";
-import { Menu as MenuIcon, Logout as LogoutIcon } from "@mui/icons-material";
+import { Menu as MenuIcon } from "@mui/icons-material";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { UserGreeting } from "../Header/UserGreeting";
 import { SearchBar } from "../Header/SearchBar";
@@ -57,10 +57,19 @@ export const Header: React.FC<HeaderProps> = ({
         ml: { md: `280px` },
         backgroundColor: "white",
         color: "text.primary",
-        boxShadow: 1,
+        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+        borderBottom: "1px solid #f0f0f0",
+        height: 70,
       }}
     >
-      <Toolbar sx={{ justifyContent: "space-between", gap: 2 }}>
+      <Toolbar
+        sx={{
+          justifyContent: "space-between",
+          gap: 2,
+          minHeight: "70px !important",
+          px: { xs: 2, md: 3 },
+        }}
+      >
         {/* Left Section - Menu and Greeting */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
           {(showMenuButton || isMobile) && (
@@ -69,19 +78,20 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="open drawer"
               edge="start"
               onClick={onMenuToggle}
+              sx={{
+                color: "#666",
+                width: 44,
+                height: 44,
+                "&:hover": {
+                  backgroundColor: "rgba(0, 191, 166, 0.04)",
+                },
+              }}
             >
-              <MenuIcon />
+              <MenuIcon sx={{ fontSize: 24 }} />
             </IconButton>
           )}
 
-          {isMobile ? (
-            // <Typography variant="h6" component="div">
-            //   {title}
-            // </Typography>
-            <></>
-          ) : (
-            <UserGreeting username={username} />
-          )}
+          {!isMobile && <UserGreeting username={username} />}
         </Box>
 
         {/* Right Section - Icons and User Photo */}
@@ -89,27 +99,18 @@ export const Header: React.FC<HeaderProps> = ({
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: { xs: 0.5, sm: 1, md: 2 },
+            gap: { xs: 1, sm: 2, md: 3 },
           }}
         >
           <SearchBar onSearch={handleSearch} />
 
-          <MailIcon count={5} onClick={handleMailClick} />
-
-          <NotificationIcon count={3} onClick={handleNotificationClick} />
-
           <LanguageSwitcher />
 
-          <UserPhoto onClick={handleUserPhotoClick} />
+          <NotificationIcon count={1} onClick={handleNotificationClick} />
 
-          <IconButton
-            color="inherit"
-            onClick={onLogout}
-            sx={{ ml: 1 }}
-            title="Logout"
-          >
-            <LogoutIcon />
-          </IconButton>
+          <MailIcon count={3} onClick={handleMailClick} />
+
+          <UserPhoto onClick={handleUserPhotoClick} />
         </Box>
       </Toolbar>
     </AppBar>

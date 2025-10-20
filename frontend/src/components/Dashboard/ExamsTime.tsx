@@ -6,15 +6,11 @@ import {
   Button,
   Box,
   Grid,
-  useTheme,
-  useMediaQuery,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 export const ExamsTime: React.FC = () => {
   const { t } = useTranslation();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
     <Card
@@ -44,10 +40,13 @@ export const ExamsTime: React.FC = () => {
                 component="h2"
                 sx={{
                   fontWeight: "bold",
-                  color: "#00BFA6",
                   mb: 2,
                   fontSize: { xs: "1.75rem", md: "2rem" },
                   lineHeight: 1.2,
+                  background:
+                    "linear-gradient(180deg, #00BFA6 0%, #caf1ecff 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
                 }}
               >
                 {t("dashboard.examsTime.title")}
@@ -80,25 +79,31 @@ export const ExamsTime: React.FC = () => {
                 {t("dashboard.examsTime.quote")}
               </Typography>
 
-              <Button
-                variant="contained"
-                sx={{
-                  backgroundColor: "#00BFA6",
-                  borderRadius: 2,
-                  px: 4,
-                  py: 1.5,
-                  fontWeight: 600,
-                  textTransform: "none",
-                  fontSize: "0.9rem",
-                  boxShadow: "0 4px 12px rgba(0, 191, 166, 0.3)",
-                  "&:hover": {
-                    backgroundColor: "#009e87",
-                    boxShadow: "0 6px 16px rgba(0, 191, 166, 0.4)",
-                  },
-                }}
-              >
-                {t("dashboard.examsTime.button")}
-              </Button>
+              {/* Updated Button - Left aligned with smaller width */}
+              <Box sx={{ display: "flex", justifyContent: "flex-start" }}>
+                <Button
+                  variant="contained"
+                  sx={{
+                    backgroundColor: "#00BFA6",
+                    borderRadius: 2,
+                    px: 3,
+                    py: 1,
+                    marginBottom: 1,
+                    fontWeight: 600,
+                    textTransform: "none",
+                    fontSize: "0.85rem",
+                    minWidth: "140px",
+                    boxShadow: "0 4px 12px rgba(0, 191, 166, 0.3)",
+                    "&:hover": {
+                      backgroundColor: "#009e87",
+                      boxShadow: "0 6px 16px rgba(0, 191, 166, 0.4)",
+                    },
+                    alignSelf: "flex-start",
+                  }}
+                >
+                  {t("dashboard.examsTime.button")}
+                </Button>
+              </Box>
             </Box>
           </Grid>
 

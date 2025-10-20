@@ -1,4 +1,13 @@
 {
+  "common": {
+    "loading": "Loading...",
+    "errorLoadingAnnouncements": "Failed to load announcements",
+    "errorLoadingQuizzes": "Failed to load quizzes",
+    "noAnnouncements": "No announcements available",
+    "noUpcomingQuizzes": "No upcoming quizzes or assignments",
+    "startQuiz": "Start Quiz",
+    "solveAssignment": "Solve Assignment"
+  },
   "home": {
     "welcome": "Welcome to Coligo",
     "welcomeBack": "Welcome back!",

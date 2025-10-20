@@ -25,13 +25,60 @@ export const LanguageSwitcher: React.FC = () => {
   return (
     <>
       <Tooltip title="Change Language">
-        <IconButton color="inherit" onClick={handleClick}>
-          <LanguageIcon />
+        <IconButton
+          color="inherit"
+          onClick={handleClick}
+          sx={{
+            color: "#00BFA6",
+            width: 44,
+            height: 44,
+            backgroundColor: "transparent",
+            "&:hover": {
+              backgroundColor: "rgba(0, 191, 166, 0.08)",
+            },
+          }}
+        >
+          <LanguageIcon sx={{ fontSize: 26 }} />
         </IconButton>
       </Tooltip>
-      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-        <MenuItem onClick={() => changeLang("en")}>English</MenuItem>
-        <MenuItem onClick={() => changeLang("ar")}>العربية</MenuItem>
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={handleClose}
+        PaperProps={{
+          sx: {
+            mt: 1,
+            borderRadius: 2,
+            boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
+          },
+        }}
+      >
+        <MenuItem
+          onClick={() => changeLang("en")}
+          selected={i18n.language === "en"}
+          sx={{
+            fontSize: "0.9rem",
+            "&.Mui-selected": {
+              backgroundColor: "rgba(0, 191, 166, 0.08)",
+              color: "#00BFA6",
+            },
+          }}
+        >
+          English
+        </MenuItem>
+        <MenuItem
+          onClick={() => changeLang("ar")}
+          selected={i18n.language === "ar"}
+          sx={{
+            fontSize: "0.9rem",
+            "&.Mui-selected": {
+              backgroundColor: "rgba(0, 191, 166, 0.08)",
+              color: "#00BFA6",
+            },
+          }}
+        >
+          العربية
+        </MenuItem>
       </Menu>
     </>
   );

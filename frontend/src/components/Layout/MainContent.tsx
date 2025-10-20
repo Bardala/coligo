@@ -20,8 +20,10 @@ export const MainContent: React.FC<MainContentProps> = ({
         flexGrow: 1,
         p: 3,
         width: { md: `calc(100% - 280px)` },
+        marginLeft: { md: "280px" }, // Account for sidebar width
         minHeight: "100vh",
         backgroundColor: theme.palette.background.default,
+        overflow: "auto", // Allow scrolling only in main content
       }}
     >
       {withToolbar && <Toolbar />}

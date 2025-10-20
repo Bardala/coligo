@@ -6,25 +6,117 @@ import {
   Box,
   Button,
   Chip,
+  CircularProgress,
+  Alert,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Assignment, Quiz } from "@mui/icons-material";
+import { useUpcomingQuizzes } from "../../hooks";
+import { Quiz as QuizType } from "../../types";
+
+const formatDueDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
 
 export const WhatsDue: React.FC = () => {
   const { t } = useTranslation();
+  const { data: quizzes, isLoading, error } = useUpcomingQuizzes();
 
-  const dueItems = [
-    {
-      key: "quiz",
-      icon: <Quiz />,
-      type: "quiz",
-    },
-    {
-      key: "assignment",
-      icon: <Assignment />,
-      type: "assignment",
-    },
-  ];
+  if (isLoading) {
+    return (
+      <Card
+        sx={{
+          borderRadius: 3,
+          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
+          background: "white",
+          height: "fit-content",
+        }}
+      >
+        <CardContent sx={{ p: { xs: 2, md: 3 }, textAlign: "center" }}>
+          <CircularProgress size={24} />
+          <Typography variant="body2" sx={{ mt: 1, color: "#666" }}>
+            {t("common.loading")}
+          </Typography>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card
+        sx={{
+          borderRadius: 3,
+          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
+          background: "white",
+          height: "fit-content",
+        }}
+      >
+        <CardContent sx={{ p: { xs: 2, md: 3 } }}>
+          <Alert severity="error">{t("common.errorLoadingQuizzes")}</Alert>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!quizzes || quizzes.length === 0) {
+    return (
+      <Card
+        sx={{
+          borderRadius: 3,
+          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
+          background: "white",
+          height: "fit-content",
+        }}
+      >
+        <CardContent sx={{ p: { xs: 2, md: 3 } }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              mb: 3,
+            }}
+          >
+            <Typography
+              variant="h5"
+              component="h3"
+              sx={{
+                fontWeight: "bold",
+                color: "#222",
+                fontSize: { xs: "1.25rem", md: "1.5rem" },
+              }}
+            >
+              {t("dashboard.whatsDue.title")}
+            </Typography>
+            <Chip
+              label={t("dashboard.whatsDue.viewAll")}
+              variant="outlined"
+              size="small"
+              sx={{
+                borderColor: "#00BFA6",
+                color: "#00BFA6",
+                fontWeight: "500",
+              }}
+            />
+          </Box>
+          <Typography
+            variant="body2"
+            sx={{ color: "#666", textAlign: "center" }}
+          >
+            {t("common.noUpcomingQuizzes")}
+          </Typography>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card
@@ -69,9 +161,9 @@ export const WhatsDue: React.FC = () => {
         </Box>
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-          {dueItems.map((item) => (
+          {quizzes.slice(0, 2).map((quiz: QuizType) => (
             <Box
-              key={item.key}
+              key={quiz.id}
               sx={{
                 p: 2,
                 borderRadius: 2,
@@ -97,12 +189,21 @@ export const WhatsDue: React.FC = () => {
                     justifyContent: "center",
                   }}
                 >
-                  {React.cloneElement(item.icon, {
-                    sx: {
-                      color: "white",
-                      fontSize: { xs: "1rem", md: "1.25rem" },
-                    },
-                  })}
+                  {quiz.type === "quiz" ? (
+                    <Quiz
+                      sx={{
+                        color: "white",
+                        fontSize: { xs: "1rem", md: "1.25rem" },
+                      }}
+                    />
+                  ) : (
+                    <Assignment
+                      sx={{
+                        color: "white",
+                        fontSize: { xs: "1rem", md: "1.25rem" },
+                      }}
+                    />
+                  )}
                 </Box>
 
                 <Box sx={{ flex: 1 }}>
@@ -115,7 +216,7 @@ export const WhatsDue: React.FC = () => {
                       mb: 0.5,
                     }}
                   >
-                    {t(`dashboard.whatsDue.items.${item.key}.title`)}
+                    {quiz.title}
                   </Typography>
 
                   <Typography
@@ -131,7 +232,7 @@ export const WhatsDue: React.FC = () => {
                       component="span"
                       sx={{ color: "#00BFA6", fontWeight: "500" }}
                     >
-                      {t(`dashboard.whatsDue.items.${item.key}.course`)}
+                      {quiz.course}
                     </Box>
                   </Typography>
 
@@ -148,7 +249,7 @@ export const WhatsDue: React.FC = () => {
                       component="span"
                       sx={{ color: "#00BFA6", fontWeight: "500" }}
                     >
-                      {t(`dashboard.whatsDue.items.${item.key}.topic`)}
+                      {quiz.topic}
                     </Box>
                   </Typography>
 
@@ -160,7 +261,7 @@ export const WhatsDue: React.FC = () => {
                       fontSize: { xs: "0.75rem", md: "0.8rem" },
                     }}
                   >
-                    Due to: {t(`dashboard.whatsDue.items.${item.key}.dueDate`)}
+                    Due to: {formatDueDate(quiz.dueTo)}
                   </Typography>
                 </Box>
               </Box>
@@ -180,11 +281,29 @@ export const WhatsDue: React.FC = () => {
                   },
                 }}
               >
-                {t(`dashboard.whatsDue.items.${item.key}.button`)}
+                {quiz.type === "quiz"
+                  ? t("common.startQuiz")
+                  : t("common.solveAssignment")}
               </Button>
             </Box>
           ))}
         </Box>
+
+        {/* Show indicator if there are more quizzes */}
+        {quizzes.length > 2 && (
+          <Box sx={{ textAlign: "center", mt: 2 }}>
+            <Chip
+              label={`+${quizzes.length - 2} more`}
+              variant="outlined"
+              size="small"
+              sx={{
+                borderColor: "#00BFA6",
+                color: "#00BFA6",
+                fontWeight: "500",
+              }}
+            />
+          </Box>
+        )}
       </CardContent>
     </Card>
   );

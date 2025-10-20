@@ -15,18 +15,40 @@ export const UserPhoto: React.FC<UserPhotoProps> = ({
 }) => {
   return (
     <Tooltip title="Profile">
-      <IconButton onClick={onClick} sx={{ p: 0 }}>
+      <IconButton
+        onClick={onClick}
+        sx={{
+          p: 0,
+          width: 44,
+          height: 44,
+          "&:hover": {
+            transform: "scale(1.05)",
+            transition: "transform 0.2s ease-in-out",
+          },
+        }}
+      >
         {src ? (
-          <Avatar src={src} alt={alt} sx={{ width: 32, height: 32 }} />
+          <Avatar
+            src={src}
+            alt={alt}
+            sx={{
+              width: 44,
+              height: 44,
+              boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+              border: "2px solid white",
+            }}
+          />
         ) : (
           <Avatar
             sx={{
-              width: 32,
-              height: 32,
-              bgcolor: "primary.main",
+              width: 44,
+              height: 44,
+              bgcolor: "#00BFA6",
+              boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+              border: "2px solid white",
             }}
           >
-            <PersonIcon sx={{ fontSize: 18 }} />
+            <PersonIcon sx={{ fontSize: 24 }} />
           </Avatar>
         )}
       </IconButton>

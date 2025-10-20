@@ -1,4 +1,13 @@
 {
+  "common": {
+    "loading": "جار التحميل...",
+    "errorLoadingAnnouncements": "فشل في تحميل الإعلانات",
+    "errorLoadingQuizzes": "فشل في تحميل الاختبارات",
+    "noAnnouncements": "لا توجد إعلانات متاحة",
+    "noUpcomingQuizzes": "لا توجد اختبارات أو واجبات قادمة",
+    "startQuiz": "بدء الاختبار",
+    "solveAssignment": "حل الواجب"
+  },
   "home": {
     "welcome": "مرحبًا بك في كوليجو",
     "welcomeBack": "مرحبًا بعودتك!",

@@ -26,36 +26,40 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <Header
-        title={t("dashboard.title")}
-        onMenuToggle={handleDrawerToggle}
-        onLogout={handleLogout}
-        showMenuButton={false}
-        username={username}
-      />
-
+    <Box sx={{ display: "flex", height: "100vh", overflow: "hidden" }}>
       <Sidebar mobileOpen={mobileOpen} onMobileClose={handleDrawerToggle} />
 
-      <MainContent>
-        <Container maxWidth="xl" sx={{ py: 3 }}>
-          {/* Exams Time Card - Full Width */}
-          <ExamsTime />
+      <Box
+        sx={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}
+      >
+        <Header
+          title={t("dashboard.title")}
+          onMenuToggle={handleDrawerToggle}
+          onLogout={handleLogout}
+          showMenuButton={false}
+          username={username}
+        />
 
-          {/* Main Content Grid */}
-          <Grid container spacing={2}>
-            {/* Announcements - Left Column (70% on desktop) */}
-            <Grid size={{ xs: 12, md: 8 }}>
-              <Announcements />
-            </Grid>
+        <MainContent>
+          <Container maxWidth="xl" sx={{ py: 3 }}>
+            {/* Exams Time Card - Full Width */}
+            <ExamsTime />
 
-            {/* What's Due - Right Column (30% on desktop) */}
-            <Grid size={{ xs: 12, md: 4 }}>
-              <WhatsDue />
+            {/* Main Content Grid */}
+            <Grid container spacing={2}>
+              {/* Announcements - Left Column (70% on desktop) */}
+              <Grid size={{ xs: 12, md: 8 }}>
+                <Announcements />
+              </Grid>
+
+              {/* What's Due - Right Column (30% on desktop) */}
+              <Grid size={{ xs: 12, md: 4 }}>
+                <WhatsDue />
+              </Grid>
             </Grid>
-          </Grid>
-        </Container>
-      </MainContent>
+          </Container>
+        </MainContent>
+      </Box>
     </Box>
   );
 };

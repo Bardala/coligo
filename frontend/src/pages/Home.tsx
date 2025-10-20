@@ -37,10 +37,11 @@ const Home: React.FC = () => {
       <Box
         sx={{
           minHeight: "100vh",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(135deg, #00BFA6 0%, #00D3B8 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          padding: 2,
         }}
       >
         <Container maxWidth="sm">
@@ -51,6 +52,7 @@ const Home: React.FC = () => {
               textAlign: "center",
               borderRadius: 3,
               background: "white",
+              boxShadow: "0 8px 32px rgba(0, 191, 166, 0.2)",
             }}
           >
             <Typography
@@ -58,18 +60,25 @@ const Home: React.FC = () => {
               component="h1"
               sx={{
                 fontWeight: "bold",
-                color: theme.palette.primary.main,
+                color: "#00BFA6",
                 mb: 2,
+                fontFamily: "'Inter', 'Roboto', sans-serif",
               }}
             >
               Coligo
             </Typography>
 
-            <Typography variant="h5" sx={{ mb: 3, color: "#555" }}>
+            <Typography
+              variant="h5"
+              sx={{ mb: 3, color: "#555", fontWeight: 500 }}
+            >
               {t("home.welcomeBack")}
             </Typography>
 
-            <Typography variant="body1" sx={{ mb: 4, color: "#666" }}>
+            <Typography
+              variant="body1"
+              sx={{ mb: 4, color: "#666", lineHeight: 1.6 }}
+            >
               {t("home.alreadyLoggedIn")}
             </Typography>
 
@@ -83,6 +92,14 @@ const Home: React.FC = () => {
                 fontSize: "1.1rem",
                 borderRadius: 2,
                 mb: 2,
+                backgroundColor: "#00BFA6",
+                fontWeight: "600",
+                textTransform: "none",
+                boxShadow: "0 4px 12px rgba(0, 191, 166, 0.3)",
+                "&:hover": {
+                  backgroundColor: "#009e87",
+                  boxShadow: "0 6px 16px rgba(0, 191, 166, 0.4)",
+                },
               }}
             >
               {t("home.goToDashboard")}
@@ -101,10 +118,11 @@ const Home: React.FC = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "linear-gradient(135deg, #00BFA6 0%, #00D3B8 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        padding: 2,
       }}
     >
       <Container maxWidth="sm">
@@ -115,6 +133,7 @@ const Home: React.FC = () => {
             textAlign: "center",
             borderRadius: 3,
             background: "white",
+            boxShadow: "0 8px 32px rgba(0, 191, 166, 0.2)",
           }}
         >
           <Typography
@@ -122,18 +141,25 @@ const Home: React.FC = () => {
             component="h1"
             sx={{
               fontWeight: "bold",
-              color: theme.palette.primary.main,
+              color: "#00BFA6",
               mb: 2,
+              fontFamily: "'Inter', 'Roboto', sans-serif",
             }}
           >
             Coligo
           </Typography>
 
-          <Typography variant="h5" sx={{ mb: 3, color: "#555" }}>
+          <Typography
+            variant="h5"
+            sx={{ mb: 3, color: "#555", fontWeight: 500 }}
+          >
             {t("home.welcome")}
           </Typography>
 
-          <Typography variant="body1" sx={{ mb: 4, color: "#666" }}>
+          <Typography
+            variant="body1"
+            sx={{ mb: 4, color: "#666", lineHeight: 1.6 }}
+          >
             {t("home.description")}
           </Typography>
 
@@ -147,12 +173,27 @@ const Home: React.FC = () => {
               fontSize: "1.1rem",
               borderRadius: 2,
               mb: 2,
+              backgroundColor: "#00BFA6",
+              fontWeight: "600",
+              textTransform: "none",
+              boxShadow: "0 4px 12px rgba(0, 191, 166, 0.3)",
+              "&:hover": {
+                backgroundColor: "#009e87",
+                boxShadow: "0 6px 16px rgba(0, 191, 166, 0.4)",
+              },
             }}
           >
             {t("home.login")}
           </Button>
 
-          <Typography variant="body2" sx={{ color: "#888", mb: 3 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "#888",
+              mb: 3,
+              fontStyle: "italic",
+            }}
+          >
             {t("home.noCredentials")}
           </Typography>
 

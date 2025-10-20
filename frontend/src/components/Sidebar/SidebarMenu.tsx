@@ -20,7 +20,15 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({
   onItemClick,
 }) => {
   return (
-    <List sx={{ p: 2 }}>
+    <List
+      sx={{
+        p: 2,
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        gap: 0.5,
+      }}
+    >
       {items.map((item) => (
         <SidebarItem
           key={item.text}
