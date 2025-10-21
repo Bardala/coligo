@@ -107,138 +107,30 @@ export const ExamsTime: React.FC = () => {
             </Box>
           </Grid>
 
-          {/* Illustration - Right Side - Full height and width */}
           <Grid size={{ xs: 12, md: 5 }}>
             <Box
               sx={{
                 height: "100%",
                 width: "100%",
-                background: "linear-gradient(135deg, #00BFA6 0%, #00D3B8 100%)",
                 position: "relative",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 minHeight: { xs: 200, md: "auto" },
+                overflow: "hidden",
               }}
             >
-              {/* Study Icons Container */}
               <Box
+                component="img"
+                src="/examsTime.jpg"
+                alt="Exams Time Illustration"
                 sx={{
-                  position: "relative",
-                  width: "80%",
-                  height: "80%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
                 }}
-              >
-                {/* Main Book */}
-                <Box
-                  sx={{
-                    width: 80,
-                    height: 100,
-                    backgroundColor: "white",
-                    borderRadius: 2,
-                    position: "relative",
-                    opacity: 0.9,
-                    "&::before": {
-                      content: '""',
-                      position: "absolute",
-                      left: -5,
-                      top: 5,
-                      width: 10,
-                      height: 90,
-                      backgroundColor: "rgba(255,255,255,0.6)",
-                      borderRadius: "2px 0 0 2px",
-                    },
-                  }}
-                />
-
-                {/* Floating Elements */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: 20,
-                    left: 20,
-                    width: 40,
-                    height: 40,
-                    backgroundColor: "white",
-                    borderRadius: "50%",
-                    opacity: 0.3,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: 40,
-                    right: 30,
-                    width: 30,
-                    height: 30,
-                    backgroundColor: "white",
-                    borderRadius: "50%",
-                    opacity: 0.4,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 30,
-                    left: 30,
-                    width: 60,
-                    height: 8,
-                    backgroundColor: "white",
-                    borderRadius: 4,
-                    opacity: 0.5,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 50,
-                    right: 40,
-                    width: 50,
-                    height: 6,
-                    backgroundColor: "white",
-                    borderRadius: 4,
-                    opacity: 0.4,
-                    transform: "rotate(45deg)",
-                  }}
-                />
-
-                {/* Calculator */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 20,
-                    right: 20,
-                    width: 50,
-                    height: 60,
-                    backgroundColor: "white",
-                    borderRadius: 1,
-                    opacity: 0.8,
-                    "&::before": {
-                      content: '""',
-                      position: "absolute",
-                      top: 8,
-                      left: 5,
-                      right: 5,
-                      height: 2,
-                      backgroundColor: "rgba(0, 191, 166, 0.5)",
-                      borderRadius: 1,
-                    },
-                    "&::after": {
-                      content: '""',
-                      position: "absolute",
-                      top: 15,
-                      left: 5,
-                      right: 5,
-                      height: 2,
-                      backgroundColor: "rgba(0, 191, 166, 0.3)",
-                      borderRadius: 1,
-                    },
-                  }}
-                />
-              </Box>
+              />
             </Box>
           </Grid>
         </Grid>

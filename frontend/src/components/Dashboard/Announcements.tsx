@@ -13,26 +13,22 @@ import {
   Alert,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import {
-  Person as PersonIcon,
-  School as SchoolIcon,
-  Event as EventIcon,
-  Business as BusinessIcon,
-} from "@mui/icons-material";
 import { useAnnouncements } from "../../hooks";
 import { Announcement } from "../../types";
 
-// Map backend data to icon and color
+// Map backend data to photos
 const getAnnouncementConfig = (announcement: Announcement, index: number) => {
-  const icons = [PersonIcon, SchoolIcon, BusinessIcon, EventIcon];
-  const colors = ["#00BFA6", "#FF6B6B", "#4ECDC4", "#45B7D1"];
+  const photos = [
+    "/school.jpg",
+    "/teacher.png",
+    "/teacher2.jpg",
+    "/teacher3.jpg",
+  ];
 
-  const iconIndex = index % icons.length;
-  const colorIndex = index % colors.length;
+  const photoIndex = index % photos.length;
 
   return {
-    icon: icons[iconIndex],
-    color: colors[colorIndex],
+    photo: photos[photoIndex],
   };
 };
 
@@ -173,10 +169,7 @@ export const Announcements: React.FC = () => {
         {/* Announcements List */}
         <Box sx={{ display: "flex", flexDirection: "column", gap: 0 }}>
           {announcements.slice(0, 4).map((announcement, index) => {
-            const { icon: IconComponent, color } = getAnnouncementConfig(
-              announcement,
-              index,
-            );
+            const { photo } = getAnnouncementConfig(announcement, index);
 
             return (
               <Box key={announcement.id}>
@@ -210,16 +203,16 @@ export const Announcements: React.FC = () => {
                     }}
                   >
                     <Avatar
+                      src={photo}
+                      alt={announcement.author}
                       sx={{
-                        backgroundColor: color,
                         width: { xs: 40, sm: 44, md: 48 },
                         height: { xs: 40, sm: 44, md: 48 },
                         flexShrink: 0,
-                        fontSize: { xs: "1rem", md: "1.25rem" },
+                        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+                        border: "2px solid #f0f0f0",
                       }}
-                    >
-                      <IconComponent />
-                    </Avatar>
+                    />
 
                     <Box sx={{ flex: 1, minWidth: 0 }}>
                       <Typography
